@@ -32,12 +32,6 @@ fn main() -> ! {
 
     let mut clocks = rcc.freeze(clock_config, &mut flash.acr);
 
-    // dp.DBGMCU.cr().modify(|_, w| {
-    //     w.dbg_sleep().set_bit();
-    //     w.dbg_stop().set_bit();
-    //     w.dbg_standby().set_bit()
-    // });
-
     let mut gpioa = dp.GPIOA.split(&mut clocks);
 
     let _channel_1 = gpioa.pa0.into_alternate_push_pull(&mut gpioa.crl);
@@ -74,12 +68,9 @@ fn main() -> ! {
     // Reset counter register start from 0 (optional)
     timer2_register.cnt().write(|w| unsafe { w.cnt().bits(0) });
 
-    // counter.start(Hertz::millis(2000)).unwrap(); // periodi 2 seconds= 0.5 Hz
-    counter.start_raw(7199, 20000); // or use this
-
+    counter.start_raw(7199, 20000);
 
     loop {
         cortex_m::asm::nop();
-        // cortex_m::asm::wfi();
     }
 }
